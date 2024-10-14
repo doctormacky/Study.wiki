@@ -17,6 +17,7 @@ truncate, delete, drop 都是sql中的数据操作语句，用户删除数据，
 不会激活行级触发器
 
 #### 语法
+
 ```sql
 truncate table table_name
 ```
