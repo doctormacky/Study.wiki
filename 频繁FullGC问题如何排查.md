@@ -40,9 +40,9 @@
 **3. 监控JVM内存使用情况**
 使用工具如VisualVM 或者 JConsole实时监控jvm内存使用， 我们发现
 
-1. Eden区频繁被塞满后，出发Minor GC \n
-2. Survivor 区经常接近满载 \n
-3. Old Gen 持续增长，即使Full GC情况下，也难以下降 \n
+1. Eden区频繁被塞满后，出发Minor GC
+2. Survivor 区经常接近满载
+3. Old Gen 持续增长，即使Full GC情况下，也难以下降
 
 
 **4. 分析堆内存**
