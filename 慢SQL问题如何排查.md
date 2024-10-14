@@ -23,25 +23,6 @@ set global+long_query_time = 2; -- 设置查询阈值为2秒，意味着查询�
 
 
 
-**优化前的sql**
-```sql
-select orders.id, orders.date, customers.name 
-from orders
-join customers on orders.customer_id = customer.id
-where order.date between '2023-01-01' and '2023-12-31'
-order by order.date desc;
-```
-
-**优化后的sql**
-```sql
-select o.id, o.date, c.name
-from (select id, date, customer_id from orders 
-      where date between '2023-01-01' and '2023-12-31'
-) as o
-join customers c on o.customer_id = c.id
-order by o.date DESC;
-```
-
 **某电商平台的订单表页面加载缓慢，主要依赖一个慢SQL查询**
 
 ### 具体步骤
@@ -78,3 +59,26 @@ select id, customer_id, order_date from orders where order_date between '2023-01
 7. 性能测试
 
 8. 部署和持续监控
+
+
+
+**附优化SQL**
+
+**优化前的sql**
+```sql
+select orders.id, orders.date, customers.name 
+from orders
+join customers on orders.customer_id = customer.id
+where order.date between '2023-01-01' and '2023-12-31'
+order by order.date desc;
+```
+
+**优化后的sql**
+```sql
+select o.id, o.date, c.name
+from (select id, date, customer_id from orders 
+      where date between '2023-01-01' and '2023-12-31'
+) as o
+join customers c on o.customer_id = c.id
+order by o.date DESC;
+```
