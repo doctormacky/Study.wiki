@@ -3,9 +3,18 @@
 2. 应用程序中添加SQL执行时间
 3. 使用APM（应用性能管理）工具监控（New Relic, Dynatrace）
 
-示例： 开启MySQL慢查询日志
+**示例： 开启MySQL慢查询日志**
+
+```sql
 set global slow_query_log = 'ON';
 set global+long_query_time = 2; -- 设置查询阈值为2秒，意味着查询超过2秒的都会被打印 
+```
+
+**分析工具**
+1. MySQL: 使用 `EXPLAIN` 命令
+2. Oracle: 使用 `AUTOTRACE` 或 `DBMS_XPLAN`
+3. Postgres 使用 `EXPLAIN ANALYZE`
+
 
 #### 分析慢sql 语句
 抓取SQL： 
