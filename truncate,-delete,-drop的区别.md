@@ -39,7 +39,7 @@ DML操作，支持事务处理，可以在事务中回滚
 #### 触发器
 激活行级触发器
 
-####语法
+#### 语法
 
 ```sql
 delete from table where condition;
