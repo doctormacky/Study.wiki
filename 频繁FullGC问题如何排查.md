@@ -32,10 +32,10 @@
 
 **2. 分析日志**
 
-使用工具，如GCViewer 分析GC 日志，我们发现 \n
-1. Full GC 频率 10分钟一次 \n
-2. Full gc 耗时平均 3秒 \n
-3. Old Gen 使用情况，每次GC完后仍然保持80%以上 \n
+使用工具，如GCViewer 分析GC 日志，我们发现 
+1. Full GC 频率 10分钟一次 
+2. Full gc 耗时平均 3秒
+3. Old Gen 使用情况，每次GC完后仍然保持80%以上 
 
 **3. 监控JVM内存使用情况**
 使用工具如VisualVM 或者 JConsole实时监控jvm内存使用， 我们发现
@@ -52,8 +52,8 @@
 jmap -dump:format=b,file=heap_dump.hprof <pid>
 ```
 
-使用MAT(Memory Analyzer Tool)分析堆转储，发现：\n
-1. 大量的 com.example.Order 对象占用了Old Gen的大部分空间\n
+使用MAT(Memory Analyzer Tool)分析堆转储，发现：
+1. 大量的 com.example.Order 对象占用了Old Gen的大部分空间
 2. 这些Order对象中包含大量历史订单数据
 
 **5. 检查代码中的内存使用**
