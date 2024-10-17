@@ -53,6 +53,74 @@ public class TestMemory {
 
 **内存溢出**是程序视图使用超过可用最大内存资源，导致程序失败。
 
+#### 思考题
 
+下面的java 代码会输出什么
 
+```java
+public class TestMemory {
 
+	public static void main(String[] args) {
+		Set<Point> map = new HashSet<>();
+		Point p1 = new Point(1, 2);
+		map.add(p1);
+		p1.setX(3);
+		System.out.println(map.size());
+		map.remove(p1);
+		System.out.println(map.size());
+		
+	}
+	
+	static class Point{
+		private int x;
+		
+		private int y;
+		
+		Point(int x, int y){
+			this.x = x;
+			this.y = y;
+		}
+
+		/**
+		 * @return the x
+		 */
+		public int getX() {
+			return x;
+		}
+
+		/**
+		 * @param x the x to set
+		 */
+		public void setX(int x) {
+			this.x = x;
+		}
+
+		/**
+		 * @return the y
+		 */
+		public int getY() {
+			return y;
+		}
+
+		/**
+		 * @param y the y to set
+		 */
+		public void setY(int y) {
+			this.y = y;
+		}
+
+		@Override
+		public int hashCode() {
+			return Objects.hash(x, y);
+		}
+
+		@Override
+		public boolean equals(Object obj) {
+			return super.equals(obj);
+		}
+	}
+}
+```
+
+答案：
+HashSet 在存储完对象后，尽量不要再去做操作，这会导致Hash值改变，从而出现内存泄漏问题
